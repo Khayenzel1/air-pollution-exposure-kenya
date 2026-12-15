@@ -1,0 +1,165 @@
+{
+  "year": 2023,
+  "cities": {
+    "Nairobi": [
+      {
+        "band": "WHO guideline  \u22645",
+        "people": 0,
+        "share": 0.0
+      },
+      {
+        "band": "IT-4  5\u201310",
+        "people": 7816,
+        "share": 0.0008
+      },
+      {
+        "band": "IT-3  10\u201315",
+        "people": 4764340,
+        "share": 0.5026
+      },
+      {
+        "band": "IT-2  15\u201325",
+        "people": 4707427,
+        "share": 0.4966
+      },
+      {
+        "band": "IT-1  25\u201335",
+        "people": 0,
+        "share": 0.0
+      },
+      {
+        "band": "Above IT-1  >35",
+        "people": 0,
+        "share": 0.0
+      }
+    ],
+    "Mombasa": [
+      {
+        "band": "WHO guideline  \u22645",
+        "people": 0,
+        "share": 0.0
+      },
+      {
+        "band": "IT-4  5\u201310",
+        "people": 194974,
+        "share": 0.0882
+      },
+      {
+        "band": "IT-3  10\u201315",
+        "people": 1469053,
+        "share": 0.6648
+      },
+      {
+        "band": "IT-2  15\u201325",
+        "people": 545685,
+        "share": 0.2469
+      },
+      {
+        "band": "IT-1  25\u201335",
+        "people": 0,
+        "share": 0.0
+      },
+      {
+        "band": "Above IT-1  >35",
+        "people": 0,
+        "share": 0.0
+      }
+    ],
+    "Kisumu": [
+      {
+        "band": "WHO guideline  \u22645",
+        "people": 0,
+        "share": 0.0
+      },
+      {
+        "band": "IT-4  5\u201310",
+        "people": 2,
+        "share": 0.0
+      },
+      {
+        "band": "IT-3  10\u201315",
+        "people": 242722,
+        "share": 0.1301
+      },
+      {
+        "band": "IT-2  15\u201325",
+        "people": 1623623,
+        "share": 0.8699
+      },
+      {
+        "band": "IT-1  25\u201335",
+        "people": 0,
+        "share": 0.0
+      },
+      {
+        "band": "Above IT-1  >35",
+        "people": 0,
+        "share": 0.0
+      }
+    ],
+    "Nakuru": [
+      {
+        "band": "WHO guideline  \u22645",
+        "people": 0,
+        "share": 0.0
+      },
+      {
+        "band": "IT-4  5\u201310",
+        "people": 10874,
+        "share": 0.0076
+      },
+      {
+        "band": "IT-3  10\u201315",
+        "people": 1330379,
+        "share": 0.9301
+      },
+      {
+        "band": "IT-2  15\u201325",
+        "people": 89071,
+        "share": 0.0623
+      },
+      {
+        "band": "IT-1  25\u201335",
+        "people": 0,
+        "share": 0.0
+      },
+      {
+        "band": "Above IT-1  >35",
+        "people": 0,
+        "share": 0.0
+      }
+    ],
+    "Eldoret": [
+      {
+        "band": "WHO guideline  \u22645",
+        "people": 0,
+        "share": 0.0
+      },
+      {
+        "band": "IT-4  5\u201310",
+        "people": 56414,
+        "share": 0.0405
+      },
+      {
+        "band": "IT-3  10\u201315",
+        "people": 1334367,
+        "share": 0.9584
+      },
+      {
+        "band": "IT-2  15\u201325",
+        "people": 1457,
+        "share": 0.001
+      },
+      {
+        "band": "IT-1  25\u201335",
+        "people": 0,
+        "share": 0.0
+      },
+      {
+        "band": "Above IT-1  >35",
+        "people": 0,
+        "share": 0.0
+      }
+    ]
+  }
+}

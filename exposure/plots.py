@@ -10,7 +10,7 @@ matplotlib.use('Agg')  # render to files; no window needed
 
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-from matplotlib.colors import BoundaryNorm  # noqa: E402
+from matplotlib.colors import Normalize  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
 from . import config, metrics  # noqa: E402
@@ -23,12 +23,14 @@ INK = '#e8eef0'
 MUTED = '#8a9aa3'
 LINE = '#ffffff'
 
-# Colour classes follow the WHO guideline and interim targets, so a colour on
-# the map means the same thing in every city.
-LEVELS = [0, 5, 10, 15, 25, 35, 60]
-CMAP = plt.get_cmap('magma', len(LEVELS) - 1)
-NORM = BoundaryNorm(LEVELS, CMAP.N)
-BAND_COLOURS = [CMAP(i) for i in range(CMAP.N)]
+# One continuous scale for every map, so a colour means the same level in
+# every city. 5 is the WHO guideline; Kenyan annual means mostly sit in 8-25.
+VMIN, VMAX = 5, 25
+TICKS = [5, 10, 15, 20, 25]
+CMAP = plt.get_cmap('magma')
+NORM = Normalize(VMIN, VMAX, clip=True)
+# Bar colours for the WHO bands: the scale's colour at each band's middle.
+BAND_COLOURS = [CMAP(NORM(v)) for v in (2.5, 7.5, 12.5, 20, 30, 40)]
 
 
 def _style():
@@ -68,7 +70,7 @@ def _draw_counties(ax, bounds, lw=0.4, alpha=0.35):
 def _raster(ax, arr, bounds):
     west, south, east, north = bounds
     return ax.imshow(
-        np.clip(arr, LEVELS[0], LEVELS[-1] - 1e-6), extent=(west, east, south, north),
+        arr, extent=(west, east, south, north),
         cmap=CMAP, norm=NORM, interpolation='nearest', origin='upper',
     )
 
@@ -82,11 +84,12 @@ def _clean(ax):
 
 
 def _colorbar(fig, im, cax):
-    cb = fig.colorbar(im, cax=cax, ticks=LEVELS[:-1] + [LEVELS[-1]])
-    cb.set_ticklabels([str(v) for v in LEVELS[:-1]] + [f'{LEVELS[-1]}+'])
+    cb = fig.colorbar(im, cax=cax, ticks=TICKS)
+    labels = [str(v) for v in TICKS]
+    labels[0], labels[-1] = f'≤{TICKS[0]} WHO', f'{TICKS[-1]}+'
+    cb.set_ticklabels(labels)
     cb.set_label('Annual mean PM2.5 (µg/m³)', color=MUTED)
     cb.outline.set_visible(False)
-    cb.ax.axhline(config.WHO_GUIDELINE, color=INK, lw=1)
     return cb
 
 
@@ -165,7 +168,8 @@ def overview_figure(national, cities, year, out_file):
     _clean(ax)
 
     cax = fig.add_axes([0.345, 0.14, 0.008, 0.62])
-    _colorbar(fig, im, cax)
+    cb = _colorbar(fig, im, cax)
+    cb.ax.yaxis.set_label_position('left')  # keep the label clear of the city maps
 
     # Five city maps in a 3 x 2 grid; the sixth cell holds the comparison chart.
     left, top, w, h, gx, gy = 0.415, 0.86, 0.18, 0.37, 0.012, 0.05

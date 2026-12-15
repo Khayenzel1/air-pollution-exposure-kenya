@@ -49,9 +49,11 @@ MAIAC = 'MODIS/061/MCD19A2_GRANULES'
 MAIAC_AOD = 'Optical_Depth_055'  # scale 0.001
 MAIAC_QA = 'AOD_QA'
 
-# WorldPop unconstrained (top-down) population counts, 100 m.
-WORLDPOP = 'WorldPop/GP/100m/pop'
-WORLDPOP_YEAR = 2020  # latest year in the Earth Engine collection
+# WorldPop global population counts, 100 m (release R2025A), one image per
+# country and year. Population is taken for the same year as the PM2.5.
+WORLDPOP = 'WorldPop/GP/100m/R2025A/v1/pop'
+WORLDPOP_YEARS = (2015, 2030)  # years available for Kenya
+WORLDPOP_RES_DEG = 3 / 3600  # native pixel size: 3 arc-seconds (~93 m)
 
 # Keep the AOD ratio within a plausible range so a single noisy MAIAC
 # composite cannot blow up the downscaled estimate.

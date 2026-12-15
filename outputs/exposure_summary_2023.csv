@@ -1,0 +1,7 @@
+area,population,pm25_pop_weighted,pm25_cams_pop_weighted,pm25_area_mean,pm25_max,times_who_guideline,share_above_who_guideline,people_above_15,maiac_month_coverage
+Nairobi,9479582,15.0,11.4,13.8,22.2,3.0,1.0,4707427,0.89
+Mombasa,2209712,13.2,9.5,11.6,17.4,2.6,1.0,545685,0.82
+Kisumu,1866348,16.8,21.6,17.3,27.0,3.4,1.0,1623623,0.8
+Nakuru,1430323,13.2,10.1,12.3,18.4,2.6,1.0,89071,0.99
+Eldoret,1392237,12.1,12.2,11.6,15.1,2.4,1.0,1457,1.0
+"Kenya (national, 2.5 km)",54793167,12.5,11.5,8.5,26.1,2.5,0.998,12341825,0.9

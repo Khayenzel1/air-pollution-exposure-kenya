@@ -7,6 +7,24 @@ This pipeline estimates annual mean surface PM2.5 at about 1 km for Nairobi,
 Mombasa, Kisumu, Nakuru and Eldoret, plus a national overview. It weights the
 estimate by where people live, using Google Earth Engine and Python.
 
+![PM2.5 exposure overview, 2023](outputs/overview_2023.png)
+
+## Results, 2023
+
+| City | Residents in study area | Population-weighted PM2.5 (µg/m³) | × WHO guideline | CAMS alone (40 km) |
+| --- | ---: | ---: | ---: | ---: |
+| Kisumu | 1.87 M | 16.8 | 3.4 | 21.6 |
+| Nairobi | 9.48 M | 15.0 | 3.0 | 11.4 |
+| Mombasa | 2.21 M | 13.2 | 2.6 | 9.5 |
+| Nakuru | 1.43 M | 13.2 | 2.6 | 10.1 |
+| Eldoret | 1.39 M | 12.1 | 2.4 | 12.2 |
+| Kenya (national, 2.5 km) | 54.79 M | 12.5 | 2.5 | 11.5 |
+
+Every resident of all five study areas lives above the WHO guideline of
+5 µg/m³. Downscaling matters: against the coarse model alone it raises
+Nairobi's estimate by about a third, and lowers Kisumu's. Full figures are in
+`outputs/exposure_summary_2023.csv`.
+
 ## What it produces
 
 All outputs are written to `outputs/`, with the year in each file name:
@@ -37,8 +55,9 @@ best-quality MAIAC retrievals are used (QA bits). Where clouds leave no
 retrieval for a month, the pixel falls back to the CAMS value. The annual
 mean is the mean of the 12 monthly estimates.
 
-**2. Population.** [WorldPop](https://www.worldpop.org/) 100 m counts for
-2020, summed onto the same 1 km grid.
+**2. Population.** [WorldPop](https://www.worldpop.org/) 100 m counts
+(release R2025A) for the same year as the PM2.5, summed onto the same 1 km
+grid.
 
 **3. Exposure.** The population-weighted mean is the PM2.5 level experienced
 by the average resident: Σ(PM2.5 × people) / Σ people. Residents are also
@@ -46,8 +65,8 @@ counted in the [WHO 2021 guideline](https://www.who.int/publications/i/item/9789
 bands: the guideline of 5 µg/m³ and interim targets IT-4 (10), IT-3 (15),
 IT-2 (25) and IT-1 (35).
 
-**Study areas.** A square box centred on each city's CBD, about 55 km across
-for Nairobi and 50 km for the others (set in `exposure/config.py`).
+**Study areas.** A square box centred on each city's CBD, about 66 km across
+for Nairobi and 55 km for the others (set in `exposure/config.py`).
 
 ### Limitations
 
@@ -60,9 +79,11 @@ for Nairobi and 50 km for the others (set in `exposure/config.py`).
 - Cloudy months (common in the long rains) fall back to the 40 km CAMS value.
   `maiac_month_coverage` in the summary shows how much of each area was
   downscaled.
+- MAIAC retrievals over open water are less reliable, so large lakes can
+  look anomalous (Lake Victoria bright beside Kisumu, Lake Nakuru dark).
+  Nobody lives on them, so population-weighted figures are barely affected.
 - At 1 km, street-level hotspots (busy roads, open burning) are averaged out.
-- WorldPop 2020 is used for every year, and residents are counted where they
-  live, not where they spend the day.
+- Residents are counted where they live, not where they spend the day.
 
 ## Set up
 
@@ -130,6 +151,6 @@ tests/
 - **CAMS global near-real-time** (ECMWF, Copernicus Atmosphere Monitoring
   Service), Earth Engine `ECMWF/CAMS/NRT`
 - **MODIS MCD19A2 v061 MAIAC AOD** (NASA LP DAAC), `MODIS/061/MCD19A2_GRANULES`
-- **WorldPop** global 100 m population, `WorldPop/GP/100m/pop` (CC BY 4.0)
+- **WorldPop** global 100 m population, `WorldPop/GP/100m/R2025A/v1/pop` (CC BY 4.0)
 - **County boundaries:** [geoBoundaries](https://www.geoboundaries.org/) Kenya
   ADM1 (CC BY 4.0)

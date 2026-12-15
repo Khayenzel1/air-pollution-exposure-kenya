@@ -6,15 +6,14 @@ from pathlib import Path
 
 import folium
 import numpy as np
-from branca.colormap import StepColormap
+from branca.colormap import LinearColormap
 
 from . import config, metrics, plots
 
 
 def _rgba(arr):
     """Colour a PM2.5 grid with the same classes as the static maps."""
-    clipped = np.clip(arr, plots.LEVELS[0], plots.LEVELS[-1] - 1e-6)
-    rgba = plots.CMAP(plots.NORM(clipped))
+    rgba = plots.CMAP(plots.NORM(np.nan_to_num(arr, nan=plots.VMIN)))
     rgba[..., 3] = np.where(np.isfinite(arr), 0.75, 0.0)
     return (rgba * 255).astype('uint8')
 
@@ -57,9 +56,9 @@ def build(national, cities, year, out_file):
         tooltip=folium.GeoJsonTooltip(fields=['shapeName'], aliases=['County']),
     ).add_to(m)
 
-    legend = StepColormap(
-        [plots.CMAP(i) for i in range(plots.CMAP.N)], index=plots.LEVELS,
-        vmin=plots.LEVELS[0], vmax=plots.LEVELS[-1],
+    legend = LinearColormap(
+        [plots.CMAP(x) for x in np.linspace(0, 1, 9)], index=list(np.linspace(plots.VMIN, plots.VMAX, 9)),
+        vmin=plots.VMIN, vmax=plots.VMAX,
         caption=f'Annual mean PM2.5 (µg/m³), {year}. WHO guideline: {config.WHO_GUIDELINE}',
     )
     legend.add_to(m)

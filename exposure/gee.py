@@ -118,25 +118,38 @@ def annual_pm25(year, bounds):
     return ee.ImageCollection(months).mean().clip(region)
 
 
-def population(bounds, res_deg):
-    """WorldPop people per output cell, summed from 100 m to the output grid."""
+def population_year(year):
+    first, last = config.WORLDPOP_YEARS
+    return min(max(year, first), last)
+
+
+def population(bounds, res_deg, year):
+    """WorldPop people per output cell, aggregated from 100 m to the output grid.
+
+    An unweighted sum counts a 100 m pixel in every output cell it touches,
+    which inflates totals (~17% at 1 km) when the grids don't line up. Instead
+    take the area-weighted mean and multiply by the number of 100 m pixels per
+    cell; totals then match the native sum exactly.
+    """
     west, _, _, north = bounds
     pop = (
         ee.ImageCollection(config.WORLDPOP)
         .filter(ee.Filter.eq('country', 'KEN'))
-        .filter(ee.Filter.eq('year', config.WORLDPOP_YEAR))
+        .filter(ee.Filter.eq('year', population_year(year)))
         .first()
         .select('population')
+        .unmask(0)  # outside Kenya = no people, so means near borders aren't inflated
     )
+    pixels_per_cell = (res_deg / config.WORLDPOP_RES_DEG) ** 2
     return (
-        pop.reduceResolution(reducer=ee.Reducer.sum().unweighted(), maxPixels=4096)
+        pop.reduceResolution(reducer=ee.Reducer.mean(), maxPixels=4096)
         .reproject(crs='EPSG:4326', crsTransform=[res_deg, 0, west, 0, -res_deg, north])
+        .multiply(pixels_per_cell)
         .rename('population')
-        .unmask(0)
         .toFloat()
     )
 
 
 def study_image(year, bounds, res_deg):
     """All bands needed for one study area, on one grid."""
-    return annual_pm25(year, bounds).addBands(population(bounds, res_deg))
+    return annual_pm25(year, bounds).addBands(population(bounds, res_deg, year))
